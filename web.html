@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Galerie</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0a0c12;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #eef2ff;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* Import Google Fonts + fallback */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap');
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 2rem 3rem;
+    }
+
+    /* --- HEADER PORTFOLIO --- */
+    .portfolio-header {
+      margin-bottom: 3.5rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .portfolio-header h1 {
+      font-size: 3.8rem;
+      font-weight: 700;
+      background: linear-gradient(130deg, #ffffff, #b1c5e8, #7c9ed6);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+      animation: fadeSlideUp 0.7s ease-out;
+    }
+
+    .portfolio-tagline {
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #9aaec9;
+      border-bottom: 1px dashed rgba(100, 140, 200, 0.3);
+      display: inline-block;
+      padding-bottom: 0.5rem;
+      backdrop-filter: blur(2px);
+    }
+
+    /* --- FILTRE CATEGORIES (style portfolio épuré) --- */
+    .filter-section {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 3rem;
+    }
+
+    .filter-chip {
+      background: rgba(20, 28, 40, 0.7);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(70, 110, 160, 0.4);
+      padding: 0.6rem 1.8rem;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      color: #cdddf8;
+      letter-spacing: 0.3px;
+    }
+
+    .filter-chip:hover {
+      background: #1f2a44;
+      border-color: #5d8bda;
+      transform: translateY(-2px);
+      color: white;
+    }
+
+    .filter-chip.active {
+      background: #3b6ed6;
+      border-color: #8bb4ff;
+      color: white;
+      box-shadow: 0 8px 20px rgba(59, 110, 214, 0.35);
+    }
+
+    /* --- GRILLE MASONRY STYLE (cartes uniformes mais dynamiques) --- */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Carte portfolio premium */
+    .portfolio-card {
+      background: #11161f;
+      border-radius: 1.8rem;
+      overflow: hidden;
+      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      cursor: pointer;
+      border: 1px solid rgba(70, 110, 170, 0.2);
+      box-shadow: 0 20px 30px -15px rgba(0, 0, 0, 0.4);
+      transform: translateY(0px);
+    }
+
+    .portfolio-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(90, 150, 230, 0.6);
+      box-shadow: 0 28px 40px -14px rgba(0, 0, 0, 0.6);
+      background: #131b28;
+    }
+
+    .card-media {
+      position: relative;
+      width: 100%;
+      padding-top: 75%; /* Ratio 4:3 pro */
+      overflow: hidden;
+      background: #0a0e16;
+    }
+
+    .card-media img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease, filter 0.4s;
+      filter: brightness(0.98) contrast(1.02);
+    }
+
+    .portfolio-card:hover .card-media img {
+      transform: scale(1.05);
+      filter: brightness(1.02);
+    }
+
+    /* overlay léger au survol */
+    .card-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+      padding: 1rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+
+    .portfolio-card:hover .card-overlay {
+      opacity: 1;
+    }
+
+    .card-info {
+      padding: 1.2rem 1.3rem 1.5rem;
+    }
+
+    .card-info h3 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.3px;
+      background: linear-gradient(135deg, #f0f5ff, #c0d2f0);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.5rem;
+    }
+
+    .category-tag {
+      background: rgba(59, 110, 214, 0.2);
+      padding: 0.25rem 0.9rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #9bb9f0;
+      border: 0.5px solid rgba(100, 150, 230, 0.4);
+    }
+
+    .year-badge {
+      font-size: 0.75rem;
+      color: #7e95bb;
+    }
+
+    /* empty state */
+    .empty-portfolio {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 4rem 2rem;
+      background: #0f1420c9;
+      border-radius: 2.5rem;
+      backdrop-filter: blur(8px);
+      border: 1px dashed #3a5785;
+    }
+
+    /* LIGHTBOX MODERN (pour portfolio) */
+    .lightbox-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(5, 7, 12, 0.96);
+      backdrop-filter: blur(20px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      visibility: hidden;
+      opacity: 0;
+      transition: visibility 0.25s, opacity 0.3s ease;
+    }
+
+    .lightbox-modal.active {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 85vw;
+      max-height: 85vh;
+      background: #0b0f18;
+      border-radius: 2rem;
+      overflow: hidden;
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.6);
+      animation: scaleIn 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+    }
+
+    .lightbox-inner img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 75vh;
+      object-fit: contain;
+    }
+
+    .lightbox-caption {
+      padding: 1rem 1.8rem 1.4rem;
+      background: linear-gradient(0deg, #05070c, transparent);
+      color: #eef3ff;
+      font-weight: 500;
+      text-align: center;
+      font-size: 1rem;
+    }
+
+    .close-lb {
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      background: rgba(0, 0, 0, 0.7);
+      border-radius: 60px;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 300;
+      cursor: pointer;
+      color: white;
+      backdrop-filter: blur(12px);
+      transition: all 0.2s;
+      border: none;
+    }
+
+    .close-lb:hover {
+      background: #c73e3e;
+      transform: scale(1.05);
+    }
+
+    .nav-lb {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+      padding: 0 1rem;
+      pointer-events: none;
+    }
+
+    .nav-btn-lb {
+      pointer-events: auto;
+      background: rgba(15, 20, 35, 0.75);
+      backdrop-filter: blur(8px);
+      border: none;
+      font-size: 2rem;
+      width: 48px;
+      height: 48px;
+      border-radius: 60px;
+      color: #f0f4ff;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-btn-lb:hover {
+      background: #2b4c9e;
+      transform: scale(1.08);
+    }
+
+    /* footer / compteur artistique */
+    .portfolio-footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1.8rem;
+      border-top: 1px solid rgba(70, 110, 170, 0.25);
+      font-size: 0.85rem;
+      color: #7a8fb0;
+    }
+
+    /* animations */
+    @keyframes fadeSlideUp {
+      0% {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.92);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* responsive */
+    @media (max-width: 680px) {
+      .container {
+        padding: 1.2rem;
+      }
+      .portfolio-header h1 {
+        font-size: 2.4rem;
+      }
+      .gallery-grid {
+        gap: 1.2rem;
+        grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      }
+      .filter-chip {
+        padding: 0.45rem 1.2rem;
+        font-size: 0.8rem;
+      }
+      .nav-btn-lb {
+        width: 40px;
+        height: 40px;
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="portfolio-header">
+    <h1>Mon atelier </h1>
+    <div class="portfolio-tagline">Joab — Portfolio</div>
+  </div>
+
+  <div class="filter-section" id="filterSection">
+    
+  </div>
+
+  <div class="gallery-grid" id="galleryGrid"></div>
+  <div class="portfolio-footer">
+    <span id="counterDisplay"></span> — clic sur une œuvre pour l'explorer en grand format
+  </div>
+</div>
+
+<!-- Lightbox structure -->
+<div id="lightboxModal" class="lightbox-modal">
+  <div class="lightbox-inner">
+    <button class="close-lb" id="closeLightboxBtn">✕</button>
+    <img id="lbImage" src="" alt="lightbox preview">
+    <div class="lightbox-caption" id="lbCaption"></div>
+    <div class="nav-lb">
+      <button class="nav-btn-lb" id="prevLbBtn">‹</button>
+      <button class="nav-btn-lb" id="nextLbBtn">›</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ---------- PORTFOLIO DATASET : IMAGES HAUTE QUALITE & THEMES PROFESSIONNELS ----------
+  // Mélange d'images libres haute résolution via des sources fiables (Picsum + Unsplash-like)
+  // Pour un rendu portfolio cohérent, j'utilise des images realistes et variées.
+  // Toutes les images proviennent de sources robustes : picsum (avec IDs variés), mais les thèmes sont cohérents.
+  const portfolioItems = [
+    { id: 1, title: "Promotion", category: "Affiche", src: "Image/DesignerGraphique01.jpg", description: "Joab-Design - Nos services", year: "2026" },
+    { id: 2, title: "Promotion", category: "Affiche", src: "Image/DesignerGraphique02.jpg", description: "Joab-Design - Nos services", year: "2026" },
+    { id: 3, title: "Hello december", category: "Affiche", src: "Image/HelloDecember.jpg", description: "Joab-Design - Hello December", year: "2025" },
+    { id: 4, title: "Promotion - Projet24 Music", category: "Affiche", src: "Image/ProjetPromotion.jpg", description: "Joab-Design - Projet24 Music", year: "2024" },
+    { id: 5, title: "Concert Promotion", category: "Affiche", src: "Image/000Concert....jpg", description: "Joab-Design - Projet24 Music", year: "2025" },
+    { id: 6, title: "Etiquette - Epice", category: "Etiquette", src: "Image/EtiquetteEpis1.jpg", description: "Joab-Design - Etiquette", year: "2024" },
+    { id: 7, title: "Etiquette - Huile Hair", category: "Etiquette", src: "Image/Flyer Etiquette.jpg", description: "Joab-Design - Etiquette", year: "2023" },
+    { id: 8, title: "Concept - Huile Hair ", category: "Concept", src: "Image/SuzieHair Concept.jpg", description: "Joab-Design - Concept-Etiquette", year: "2023" },
+    { id: 9, title: "Concept - Branding", category: "Branding", src: "Image/Brandn.jpg", description: "Joab-Design - Branding ", year: "2024" },
+    { id: 10, title: "Formation", category: "Affiche", src: "Image/Formation001.jpg", description: "Joab-Design - Formation", year: "2025" },
+    { id: 11, title: "Concept - Hello November", category: "Concept", src: "Image/ConceptFlyer.jpg", description: "Joab-Design - Concept", year: "2023" },
+    { id: 12, title: "Concept", category: "Concept", src: "Image/DeRetourJD7.jpg", description: "Joab-Design - Concept", year: "2025" },
+    { id: 13, title: "Premices d'adoration", category: "Affiche", src: "Image/PremiceGOD copie.jpg", description: "Joab-Design - Premices d'adoration", year: "2026" },
+    { id: 14, title: "Promotion - Bibi-Flower", category: "Affiche", src: "Image/BibiFlower.jpg", description: "Joab-Design - Bibi-Flower", year: "2024" },
+    { id: 15, title: "Concert - Projet24 Music", category: "Affiche", src: "Image/FlyerProjet24Concert2024.jpg", description: "Joab-Design - Concert", year: "2024" },
+    { id: 16, title: "Concert", category: "Affiche", src: "Image/ConcertVayola concert.jpg", description: "Joab-Design - Concert", year: "2026" },
+    { id: 17, title: "Hello May", category: "Affiche", src: "Image/001happymay.jpg", description: "Joab-Design - Hello May", year: "2024" },
+    { id: 18, title: "Vicky Clean", category: "Affiche", src: "Image/00Vicky.jpg", description: "Joab-Design - Vicky Clean ", year: "2024" },
+   
+  ];
+
+  // Current state
+  let activeFilter = "all";
+  let currentFilteredList = [];
+  let currentLightboxIndex = 0;
+  let lbActive = false;
+
+  const galleryGrid = document.getElementById("galleryGrid");
+  const filterBtns = document.querySelectorAll(".filter-chip");
+  const lightboxModal = document.getElementById("lightboxModal");
+  const lbImage = document.getElementById("lbImage");
+  const lbCaption = document.getElementById("lbCaption");
+  const closeLbBtn = document.getElementById("closeLightboxBtn");
+  const prevLb = document.getElementById("prevLbBtn");
+  const nextLb = document.getElementById("nextLbBtn");
+  const counterSpan = document.getElementById("counterDisplay");
+
+  // Helper: get filtered items
+  function getFilteredItems() {
+    if (activeFilter === "all") return [...portfolioItems];
+    return portfolioItems.filter(item => item.category === activeFilter);
+  }
+
+  // update counter display
+  function updateCounterUI() {
+    const total = currentFilteredList.length;
+    const text = total === 0 ? "Aucune œuvre" : `${total} œuvre${total > 1 ? 's' : ''} disponible${total > 1 ? 's' : ''}`;
+    counterSpan.innerText = text;
+  }
+
+  // RENDER GALLERY WITH CARDS
+  function renderGallery() {
+    currentFilteredList = getFilteredItems();
+    if (!currentFilteredList.length) {
+      galleryGrid.innerHTML = `<div class="empty-portfolio">
+        <span style="font-size: 2rem;">✨</span>
+        <p style="margin-top: 1rem;">Aucune création dans cette catégorie pour le moment.<br>Explorez d'autres univers visuels.</p>
+      </div>`;
+      updateCounterUI();
+      return;
+    }
+
+    let html = '';
+    currentFilteredList.forEach((item, idx) => {
+      // attribut data-filter-index pour le lightbox
+      html += `
+        <div class="portfolio-card" data-item-id="${item.id}" data-local-idx="${idx}">
+          <div class="card-media">
+            <img src="${item.src}" alt="${item.title}" loading="lazy">
+            <div class="card-overlay">
+              <span style="font-size:0.75rem; background:rgba(0,0,0,0.5); padding:0.2rem 0.7rem; border-radius:20px;">⇢ agrandir</span>
+            </div>
+          </div>
+          <div class="card-info">
+            <h3>${item.title}</h3>
+            <div class="card-meta">
+              <span class="category-tag">${getCategoryIcon(item.category)} ${item.category}</span>
+              <span class="year-badge">${item.year}</span>
+            </div>
+            <p style="font-size: 0.8rem; margin-top: 0.7rem; color: #b8c7ec;">${item.description}</p>
+          </div>
+        </div>
+      `;
+    });
+    galleryGrid.innerHTML = html;
+    updateCounterUI();
+
+    // Attacher les événements de clic sur chaque carte (lightbox)
+    const cards = document.querySelectorAll(".portfolio-card");
+    cards.forEach(card => {
+      card.addEventListener("click", (e) => {
+        const localIdxAttr = card.getAttribute("data-local-idx");
+        if (localIdxAttr !== null) {
+          const idx = parseInt(localIdxAttr, 10);
+          if (!isNaN(idx) && currentFilteredList[idx]) {
+            openLightboxWithIndex(idx);
+          }
+        }
+      });
+    });
+  }
+
+  function getCategoryIcon(cat) {
+    switch(cat) {
+      case 'Affiche': return '🎭';
+      case 'Etiquette': return '🏙️';
+      case 'Branding': return '🌾';
+      case 'Concept': return '🌀';
+      default: return '📷';
+    }
+  }
+
+  // LIGHTBOX LOGIC (navigation dans la liste filtrée)
+  function openLightboxWithIndex(index) {
+    if (!currentFilteredList.length) return;
+    currentLightboxIndex = index;
+    updateLightboxContent();
+    lightboxModal.classList.add("active");
+    document.body.style.overflow = "hidden";
+    lbActive = true;
+  }
+
+  function updateLightboxContent() {
+    if (!currentFilteredList.length) return;
+    const item = currentFilteredList[currentLightboxIndex];
+    if (item) {
+      lbImage.src = item.src;
+      lbImage.alt = item.title;
+      lbCaption.innerHTML = `<strong>${item.title}</strong> · ${item.description} <span style="opacity:0.7;"> | ${getCategoryIcon(item.category)} ${item.category} · ${item.year}</span>`;
+    }
+  }
+
+  function closeLightbox() {
+    lightboxModal.classList.remove("active");
+    document.body.style.overflow = "";
+    lbActive = false;
+  }
+
+  function nextImage() {
+    if (!currentFilteredList.length) return;
+    currentLightboxIndex = (currentLightboxIndex + 1) % currentFilteredList.length;
+    updateLightboxContent();
+  }
+
+  function prevImage() {
+    if (!currentFilteredList.length) return;
+    currentLightboxIndex = (currentLightboxIndex - 1 + currentFilteredList.length) % currentFilteredList.length;
+    updateLightboxContent();
+  }
+
+  // FILTER LOGIC
+  function setupFilterEvents() {
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const newFilter = btn.getAttribute("data-filter");
+        if (newFilter === activeFilter) return;
+        // maj active class
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = newFilter;
+        renderGallery();
+        // fermer lightbox si ouvert lors du filtre
+        if (lightboxModal.classList.contains("active")) closeLightbox();
+      });
+    });
+  }
+
+  // Keyboard navigation
+  function bindGlobalKeys() {
+    window.addEventListener("keydown", (e) => {
+      if (!lightboxModal.classList.contains("active")) return;
+      if (e.key === "Escape") {
+        closeLightbox();
+      } else if (e.key === "ArrowRight") {
+        nextImage();
+      } else if (e.key === "ArrowLeft") {
+        prevImage();
+      }
+    });
+  }
+
+  // Lightbox controls events
+  function initLightboxControls() {
+    closeLbBtn.addEventListener("click", closeLightbox);
+    prevLb.addEventListener("click", (e) => {
+      e.stopPropagation();
+      prevImage();
+    });
+    nextLb.addEventListener("click", (e) => {
+      e.stopPropagation();
+      nextImage();
+    });
+    lightboxModal.addEventListener("click", (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+  }
+
+  // Init
+  function initPortfolio() {
+    renderGallery();
+    setupFilterEvents();
+    initLightboxControls();
+    bindGlobalKeys();
+  }
+
+  initPortfolio();
+</script>
+</body>
+</html>

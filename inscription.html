@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        /* Header */
+        header {
+            background-color: #333;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #444;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            margin: 0 5px;
+            display: inline-block;
+        }
+
+        nav a:hover {
+            background-color: #555;
+            border-radius: 5px;
+        }
+
+        /* Hero section */
+        .hero {
+            background-color: #667eea;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background-color: white;
+            color: #667eea;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 18px;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #f0f0f0;
+        }
+
+        /* Features section */
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 60px 20px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Joab-Portfolio</h1>
+    </header>
+
+    <nav>
+        <a href="accueil.html">Accueil</a>
+        <a href="Services.html">Services</a>
+        <a href="Apropos.html">À propos</a>
+        <a href="Contact.php">Contact</a>
+       
+    </nav>
+
+    <div class="hero">
+        <h1>Bienvenue sur Mon PortFolio</h1>
+        <p>Transformer les idées en expériences digitales</p>
+        <a href="DataBas.php" class="btn">S'inscrire</a>
+    </div>
+
+    <div class="features">
+        <div class="card">
+            <h3>📝 Facile</h3>
+            <p>Inscription simple et rapide</p>
+        </div>
+        <div class="card">
+            <h3>🔒 Sécurisé</h3>
+            <p>Vos données protégées</p>
+        </div>
+        <div class="card">
+            <h3>⚡ Rapide</h3>
+            <p>Service performant</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; JOAB-PORTFOLIO.</p>
+    </footer>
+</body>
+</html>

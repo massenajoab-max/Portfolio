@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos services</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Arrière-plan ak bèl efè */
+        .services-wrapper {
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Sèk dekoratif nan background */
+        .bg-circle {
+            position: fixed;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            z-index: 0;
+        }
+
+        .circle1 {
+            width: 300px;
+            height: 300px;
+            top: -100px;
+            left: -100px;
+        }
+
+        .circle2 {
+            width: 500px;
+            height: 500px;
+            bottom: -200px;
+            right: -150px;
+        }
+
+        .circle3 {
+            width: 200px;
+            height: 200px;
+            top: 40%;
+            left: 70%;
+        }
+
+        .services-section {
+            padding: 100px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header seksyon an */
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.9);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Grille kat yo */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        /* Kat la (Glassmorphism) */
+        .service-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.4);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        /* Ikòn nan */
+        .service-icon {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 90px;
+            height: 90px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .service-icon {
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: rotate(5deg) scale(1.05);
+        }
+
+        .service-card h3 {
+            font-size: 1.6rem;
+            color: white;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .service-card p {
+            color: rgba(255,255,255,0.85);
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        /* Bouton an */
+        .service-btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-right: -20px;
+            margin-left: -20px;
+        }
+
+        .service-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Yon ti badj pou nouvo sèvis */
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff6b6b;
+            color: white;
+            font-size: 0.7rem;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .service-card {
+            position: relative;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .services-section {
+                padding: 60px 15px;
+            }
+            
+            .section-header h2 {
+                font-size: 2.2rem;
+            }
+            
+            .section-header p {
+                font-size: 1rem;
+            }
+            
+            .service-card {
+                padding: 30px 20px;
+            }
+            
+            .service-card h3 {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* Animasyon ti fade in */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .service-card {
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .service-card:nth-child(1) { animation-delay: 0.1s; }
+        .service-card:nth-child(2) { animation-delay: 0.2s; }
+        .service-card:nth-child(3) { animation-delay: 0.3s; }
+        .service-card:nth-child(4) { animation-delay: 0.4s; }
+        .service-card:nth-child(5) { animation-delay: 0.5s; }
+        .service-card:nth-child(6) { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+    <div class="services-wrapper">
+        <!-- Sèk dekoratif yo -->
+        <div class="bg-circle circle1"></div>
+        <div class="bg-circle circle2"></div>
+        <div class="bg-circle circle3"></div>
+
+        <section class="services-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Nos services</h2>
+                    <p>Découvrez l’ensembe de nos services conçus pour répondre à vos besoins. Des solutions modernes, performantes et efficaces pour accompagner votre réussite.</p>
+                </div>
+
+                <div class="services-grid">
+                    <!-- Sèvis 1 -->
+                    <div class="service-card">
+                        <div class="service-icon">💻</div>
+                        <h3>Développement de sites web</h3>
+                        <p>Site web professionnel, rapide, compatible mobile, utilisant des technologies éprouvées.</p>
+                       
+                    </div>
+
+                    <!-- Sèvis 2 -->
+                    <div class="service-card">
+                        <div class="service-icon">📱</div>
+                        <h3>Application mobile</h3>
+                        <p>Une application pour Android et iOS, esthétique, performante et dotée d'une interface conviviale.</p>
+                       
+                    </div>
+
+                    <!-- Sèvis 3 (ak badj POPILÈ) -->
+                    <div class="service-card">
+                        <div class="badge">⭐ Populaire</div>
+                        <div class="service-icon">🛒</div>
+                        <h3>Boutique en ligne</h3>
+                        <p>Vendez vos produits sur Internet avec une boutique e-commerce professionnelle.</p>
+                        
+                    </div>
+
+                    <!-- Sèvis 4 -->
+                    <div class="service-card">
+                        <div class="service-icon">📈</div>
+                        <h3>SEO et marketing</h3>
+                        <p>Faites apparaître votre site en première page de Google et attirez plus de clients.</p>
+                        
+                    </div>
+
+                    <!-- Sèvis 5 -->
+                    <div class="service-card">
+                        <div class="service-icon">🎨</div>
+                        <h3>Design graphique</h3>
+                        <p>Logo, affiche, carte de visite : tout ce qu'il vous faut pour votre branding.</p>
+                        
+                    </div>
+
+                    <!-- Sèvis 6 -->
+                    <div class="service-card">
+                        <div class="service-icon">☁️</div>
+                        <h3>Hébergement</h3>
+                        <p>Mettez votre site en ligne avec un hébergement rapide et sécurisé.</p>
+                      
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <footer>
+        <p>&copy; JOAB-PORTFOLIO.</p>
+    </footer>
+</body>
+</html>

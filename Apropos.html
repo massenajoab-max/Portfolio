@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À propos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 0px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        .about-header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .about-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            width: 300px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .btn-card {
+            display: inline-block;
+            padding: 8px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+
+        .btn-card:hover {
+            background: #764ba2;
+        }
+
+        .mission-vision {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 50px;
+            justify-content: center;
+        }
+
+        .mission, .vision {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 30px;
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+        }
+
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 5px;
+            margin-right: -20px;
+            margin-left: -20px;
+        }
+
+        .mission h2, .vision h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .about-header h1 {
+                font-size: 2rem;
+            }
+            
+            .card {
+                width: 100%;
+                max-width: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="about-header">
+            <h1> Joab-Portfolio </h1>
+            <p>Je transforme les idées en expériences digitales vivantes</p>
+        </div>
+
+        <div class="cards-container">
+            <div class="card">
+                <div class="card-icon">🚀</div>
+                <h3>Notre mission</h3>
+                <p>Fournir à chaque entreprise les outils numériques nécessaires à sa croissance dans le monde moderne.</p>
+                
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🎯</div>
+                <h3>Notre vision</h3>
+                <p>Être la référence dans les services technologiques et la formation .</p>
+                
+            </div>
+
+            <div class="card">
+                <div class="card-icon">💡</div>
+                <h3>Nos valeurs</h3>
+                <p>Créativité, intégrité, passion et satisfaction du client.</p>
+                
+            </div>
+        </div>
+
+        <div class="mission-vision">
+            <div class="mission">
+                <h2>📖 Mission</h2>
+                <p>Aider les particuliers et les entreprises à créer une présence digitale esthétique, rapide et facile à utiliser.</p>
+            </div>
+            <div class="vision">
+                <h2>🔮 Vision</h2>
+                <p>Un monde où chacun peut accéder à la technologie sans barriers linguistiques ni limitations de compétences.</p>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <p>&copy; JOAB-PORTFOLIO.</p>
+    </footer>
+</body>
+</html>
